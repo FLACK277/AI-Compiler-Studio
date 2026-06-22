@@ -2,7 +2,18 @@
 
 Natural language -> structured intermediate representation -> validated schemas -> executable runtime preview.
 
-This project is a compact compiler-style system for software generation. It is intentionally built as a reliability/control problem instead of a single prompt demo.
+A compact compiler-style system for software generation — built as a reliability/control problem, not a single-prompt demo.
+
+---
+
+## 👨‍💻 Developer
+
+**Pratyush Rawat**
+- 🎓 Computer Science & Data Science Student at Manipal University
+
+[![GitHub](https://img.shields.io/badge/GitHub-FLACK277-black.svg)](https://github.com/FLACK277)
+
+---
 
 ## What It Builds
 
@@ -14,13 +25,15 @@ This project is a compact compiler-style system for software generation. It is i
 - Evaluation framework with 20 test prompts and metrics
 - Browser UI for entering new prompts and inspecting JSON output
 
+---
+
 ## Deploy on Vercel (production)
 
 This app is built for [Vercel](https://vercel.com) only. The frontend is a static Vite build; APIs run as serverless functions (`api/auth.js`, `api/compile.js`, `api/generate.py`).
 
 ### 1. Connect GitHub
 
-1. Push the repo to [github.com/DivyanshDobhal/ai-software-compiler](https://github.com/DivyanshDobhal/ai-software-compiler).
+1. Push the repo to [github.com/FLACK277/ai-software-compiler](https://github.com/FLACK277/ai-software-compiler).
 2. In the [Vercel dashboard](https://vercel.com/new), choose **Import Git Repository** and select that repo.
 3. Vercel will detect `vercel.json` — leave **Build Command** as `npm run build` and **Output Directory** as `dist`.
 
@@ -56,6 +69,8 @@ Run the offline evaluation suite (no server required):
 ```bash
 npm test
 ```
+
+---
 
 ## Architecture
 
@@ -97,7 +112,7 @@ The core system lives in `src/compiler.js`.
    - hallucinated API fields
    - business rules pointing at missing entities
 
-   Repairs are targeted. For example, a hallucinated API body field is removed from the exact endpoint body schema; the full app is not blindly regenerated.
+   Repairs are targeted — for example, a hallucinated API body field is removed from the exact endpoint body schema; the full app is not blindly regenerated.
 
 5. **Runtime Execution**
    Simulates a generated app by:
@@ -107,28 +122,30 @@ The core system lives in `src/compiler.js`.
    - checking auth roles
    - confirming UI pages have components and access metadata
 
+---
+
 ## Determinism
 
 The demo implementation is deterministic and local by design:
 
-- same prompt -> same configuration
+- same prompt → same configuration
 - no network dependency
 - no stochastic model output
 - no invalid JSON
 
 In production, an LLM can be inserted inside each stage, but the validator, repair engine, and runtime simulator should remain the control plane.
 
+---
+
 ## Evaluation
 
 The evaluation suite is in `src/evaluation.js`.
 
-Dataset:
-
+**Dataset:**
 - 10 realistic product prompts
 - 10 edge-case prompts covering vague, conflicting, incomplete, and risky requirements
 
-Tracked metrics:
-
+**Tracked metrics:**
 - success rate
 - latency
 - repairs per request
@@ -136,35 +153,37 @@ Tracked metrics:
 - runtime pass/fail
 - cost/quality tradeoff
 
-Current local result:
-
-```txt
+**Current local result:**
+```
 20/20 passing
 100% success rate
 5 auto-repaired cases
 0 final validation failures
 ```
 
+---
+
 ## Cost vs Quality Tradeoff
 
 This version favors reliability and latency over open-ended creativity:
 
-- Cost: zero per compile in local deterministic mode
-- Latency: very low
-- Quality: strong for common SaaS/product patterns
-- Limitation: less flexible than a high-quality LLM for novel domains
+- **Cost**: zero per compile in local deterministic mode
+- **Latency**: very low
+- **Quality**: strong for common SaaS/product patterns
+- **Limitation**: less flexible than a high-quality LLM for novel domains
 
 A production version should use LLM calls for semantic richness, but only behind:
-
 - structured output contracts
 - per-stage validation
 - partial regeneration
 - cross-layer consistency checks
 - runtime execution checks
 
+---
+
 ## Submission Notes
 
-For a Loom walkthrough, cover:
+For a walkthrough, cover:
 
 1. The browser prompt-to-runtime flow
 2. Why the pipeline is split into stages
@@ -173,3 +192,8 @@ For a Loom walkthrough, cover:
 5. How the runtime proves execution awareness
 6. Evaluation metrics and cost/quality tradeoffs
 
+---
+
+## 📄 License
+
+MIT License — Open innovation and shared growth.
